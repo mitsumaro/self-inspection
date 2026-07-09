@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self Inspection - 実装検品チェックリスト</title>
+  <meta name="description" content="HTML/CSS/JSの属性レベル実務チェックを行う自分用検品チェックリストツール">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>">
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <a href="#/" class="brand">✅ Self Inspection</a>
+      <nav class="app-nav">
+        <a href="#/" data-nav="sessions">検品一覧</a>
+        <a href="#/items" data-nav="items">項目管理</a>
+        <a href="#/data" data-nav="data">データ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="container"></main>
+
+  <!-- 検品セッション作成/編集 -->
+  <dialog id="session-dialog">
+    <form id="session-form" novalidate>
+      <h2 id="session-dialog-title">新しい検品</h2>
+      <label class="field">
+        <span class="field-label">名前 <em class="req">必須</em></span>
+        <input type="text" name="name" required placeholder="例: 案件A トップページ">
+      </label>
+      <label class="field">
+        <span class="field-label">対象URL</span>
+        <input type="url" name="url" placeholder="https://example.com/">
+      </label>
+      <label class="field">
+        <span class="field-label">メモ</span>
+        <textarea name="memo" rows="3" placeholder="納品前チェック、デザインFIX版 など"></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn" data-action="close-dialog">キャンセル</button>
+        <button type="submit" class="btn btn-primary" id="session-submit">作成</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- チェック項目追加/編集 -->
+  <dialog id="item-dialog">
+    <form id="item-form" novalidate>
+      <h2 id="item-dialog-title">項目を追加</h2>
+      <label class="field">
+        <span class="field-label">タイトル <em class="req">必須</em></span>
+        <input type="text" name="title" required placeholder="例: imgにloading=&quot;lazy&quot;">
+      </label>
+      <label class="field">
+        <span class="field-label">カテゴリ</span>
+        <select name="categoryId"></select>
+      </label>
+      <label class="field">
+        <span class="field-label">説明(なぜ必要か)</span>
+        <textarea name="description" rows="3" placeholder="この項目を確認する理由・背景"></textarea>
+      </label>
+      <label class="field">
+        <span class="field-label">コード例</span>
+        <textarea name="code" rows="3" class="mono" placeholder="&lt;img src=&quot;...&quot; loading=&quot;lazy&quot;&gt;"></textarea>
+      </label>
+      <label class="field">
+        <span class="field-label">参考リンク</span>
+        <input type="url" name="link" placeholder="https://developer.mozilla.org/...">
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn" data-action="close-dialog">キャンセル</button>
+        <button type="submit" class="btn btn-primary" id="item-submit">追加</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
